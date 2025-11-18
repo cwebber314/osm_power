@@ -22,3 +22,4 @@ There are a lot of points.
 
 If you want to export to another file format use QGIS.
 
+If you did everything right, it should look something like this ![qgis_texas_power.png](qgis_texas_power.png)
