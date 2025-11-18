@@ -219,3 +219,5 @@ __marimo__/
 *.osm.pbf
 cache
 *.geojson
+*.kml
+*.gpkg

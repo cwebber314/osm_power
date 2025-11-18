@@ -1,52 +1,24 @@
 # Texas Power data from OSM
 
-## osmnx
+## Setup QGIS and osgeo4w
 
-Setup python:
-```sh
-pip install osmnx
+Install QGIS from the OSGeo4W installer. Make sure you choose to install osmium-tool.
+
+## Get the OSM data
+
+Download the texas OSM data to your local machine. From [here](https://download.geofabrik.de/north-america/us/texas.html)
+
+## Filter the power layer
+
+Filter out just the power layer. Open the OSGeo4W shell and run the command:
+```
+osmium tags-filter texas-251117.osm.pbf w/power n/power r/power -o texas-power.osm.pbf
 ```
 
-To download the dataset use:
-```sh
-python download_osmnx.py
-```
+## Explore in QGIS
 
-This takes ~20 minutes and the resulting geojson file is 4GB. 
+Load the smaller `texas-power.osm.pbf` in QGIS. Probalby just show the lines layer.
+There are a lot of points.
 
-## pyrosm
+If you want to export to another file format use QGIS.
 
-I couldn't install pyrosm on windows without the C++ build tools. 
-
-If you don't want to compile pyrosm you can use the osgeo4w installer to 
-install a complete GIS stack which optionally includes the osmium-tool.
-
-Setup python:
-```sh
-pip install geopandas
-pip install pyrosm
-```
-
-## osmium-tool
-
-To filter out just the power layer:
-```
-osmium tags-filter texas-latest.osm.pbf \
-  w/power n/power r/power \
-  -o texas-power.osm.pbf
-```
-
-## Convert GeoJSON to X
-
-The 4 GB geojson is painful for the texas data. Let's convert it to something sane.
-GeoPackage is probably the best choice.
-
-It takes geopandas 5-10 minutes to read in the 4GB json file.
-
-## MS Visual C++ build tools
-
-To install the MS Visual C++ build tools:
-- Visual Studio Community
-- Choose feature "MSVC Build tools x63/x86 latest"
-
-It's 5 GB which seems excessive. 
